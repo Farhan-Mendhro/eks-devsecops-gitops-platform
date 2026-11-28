@@ -1,6 +1,5 @@
 # MongoDB remains internal to the Kubernetes cluster.
-# This baseline matches Docker Compose and does not enable MongoDB authentication.
-
+# Authentication is enabled using credentials from a Kubernetes Secret.
 apiVersion: v1
 kind: Service
 metadata:
@@ -74,6 +73,10 @@ spec:
         - name: mongodb
           image: mongo:8.0.30-noble
           imagePullPolicy: IfNotPresent
+
+          envFrom:
+            - secretRef:
+                name: synopsis-mongodb-secret
 
           ports:
             - name: mongodb
