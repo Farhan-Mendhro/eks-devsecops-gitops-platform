@@ -2,6 +2,7 @@ import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
+import mongoose from 'mongoose';
 import connectDB from './config/db.js';
 import { PORT } from './config/utils.js';
 import authRouter from './routes/auth.js';
@@ -25,6 +26,19 @@ connectToRedis();
 // API route
 app.use('/api/posts', postsRouter);
 app.use('/api/auth', authRouter);
+
+// Check 1: Is the backend process running?
+app.get('/health/live', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
+// Check 2: Is MongoDB connected?
+app.get('/health/ready', (req, res) => {
+  if (mongoose.connection.readyState === 1) {
+    return res.status(200).json({ status: 'ready' });
+  }
+  return res.status(503).json({ status: 'not ready' });   // MongoDB is not connected, so backend isn't ready.
+});
 
 app.get('/', (req, res) => {
   res.send('Synopsis API is up. Try /api/posts');

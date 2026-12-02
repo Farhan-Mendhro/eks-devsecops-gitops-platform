@@ -73,14 +73,14 @@ spec:
 
           startupProbe:
             httpGet:
-              path: / # Check whether the backend responds.
+              path: /health/live # Check whether the backend process is running.
               port: http
             periodSeconds: 5 # Check every 5 seconds.
             failureThreshold: 30 # Allow up to 150 seconds for startup.
 
           readinessProbe:
             httpGet:
-              path: /
+              path: /health/ready # Check whether MongoDB is connected before sending traffic.
               port: http
             periodSeconds: 10
             timeoutSeconds: 2
@@ -88,7 +88,7 @@ spec:
 
           livenessProbe:
             httpGet:
-              path: /
+              path: /health/live # Check whether the backend process is still alive.
               port: http
             periodSeconds: 15
             timeoutSeconds: 2
