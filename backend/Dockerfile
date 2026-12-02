@@ -11,14 +11,20 @@ FROM node:24.22.2-alpine3.24
 
 WORKDIR /app
 
+# Set node to production mode
 ENV NODE_ENV=production
+# Give dependencies to the node user
+COPY --from=dependencies --chown=node:node /app/node_modules ./node_modules
 
-# Copy only node_modules from the dependencies stage
-COPY --from=dependencies /app/node_modules ./node_modules
+# Give the application files to the node user.
+COPY --chown=node:node . .
 
-# Copy all source code (as non-root user is not needed for startup)
-COPY . .
+# Give the working directory to the node user too
+RUN chown node:node /app
+
+# Run the backend without root permissions
+USER node
 
 EXPOSE 5000
 
-CMD ["node", "server.js"]
+CMD [ "node" , "server.js" ]
