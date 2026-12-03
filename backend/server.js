@@ -6,6 +6,7 @@ import mongoose from 'mongoose';
 import connectDB from './config/db.js';
 import { PORT } from './config/utils.js';
 import authRouter from './routes/auth.js';
+import contactRouter from './routes/contact.js';
 import postsRouter from './routes/posts.js';
 import { connectToRedis } from './services/redis.js';
 const app = express();
@@ -26,6 +27,7 @@ connectToRedis();
 // API route
 app.use('/api/posts', postsRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/contact', contactRouter);
 
 // Check 1: Is the backend process running?
 app.get('/health/live', (req, res) => {

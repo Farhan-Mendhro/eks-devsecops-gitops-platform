@@ -2,29 +2,53 @@ import { useEffect, useState, FormEvent } from 'react';
 import PageHero from '@/components/PageHero';
 import CBtn from '@/components/CBtn';
 import Reveal from '@/components/Reveal';
-import { useToast } from '@/components/Toast';
+import { submitContact } from '@/lib/api';
 
 const BUILD = ['Cloud & DevOps', 'Kubernetes', 'DevSecOps', 'Observability', 'Platform', 'Cloud Security'];
 const BUDGET = ['< $6K', '$6-15K', '$15-40K', '$40K+'];
 const NEXT = [['We reply within one business day', 'A senior engineer reads your brief and asks the questions that matter.'], ['A free 30-minute scoping call', 'We talk through the platform, the risks and what to build first.'], ['A fixed quote for the first release', 'Scope, timeline and price in writing, usually within three days.']];
 const TZ = 'Asia/Karachi';
+const INITIAL_FORM = { name: '', email: '', company: '', build: [] as string[], budget: '', timeline: 'As soon as possible', msg: '' };
 
-// No backend endpoint exists for contact, so Send composes an email in the visitor's mail client.
 export default function Contact() {
-  const toast = useToast();
-  const [f, setF] = useState({ name: '', email: '', company: '', build: [] as string[], budget: '', timeline: 'As soon as possible', msg: '' });
+  const [f, setF] = useState(INITIAL_FORM);
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [time, setTime] = useState('');
   useEffect(() => {
     const t = () => setTime(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TZ }));
     t(); const i = setInterval(t, 20000); return () => clearInterval(i);
   }, []);
   const toggle = (c: string) => setF({ ...f, build: f.build.includes(c) ? f.build.filter((x) => x !== c) : [...f.build, c] });
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!f.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email) || f.msg.trim().length < 10) return toast('Enter your name, a valid email and a project description (10+ characters).', 'err');
-    const body = `${f.msg}\n\nCompany: ${f.company || '-'}\nBuilding: ${f.build.join(', ') || '-'}\nBudget: ${f.budget || '-'}\nTimeline: ${f.timeline}\n\n${f.name} <${f.email}>`;
-    window.location.href = `mailto:hello@synopsis.dev?subject=${encodeURIComponent('Project brief from ' + f.name)}&body=${encodeURIComponent(body)}`;
-    toast('Opening your email app…');
+    if (submitting) return;
+    if (!f.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim()) || f.msg.trim().length < 10) {
+      setStatus({ type: 'err', text: 'Enter your name, a valid email and a project description (10+ characters).' });
+      return;
+    }
+
+    setSubmitting(true);
+    setStatus(null);
+    try {
+      const res = await submitContact({
+        name: f.name.trim(),
+        email: f.email.trim(),
+        company: f.company.trim(),
+        build: f.build,
+        budget: f.budget,
+        timeline: f.timeline,
+        message: f.msg.trim(),
+      });
+      setF(INITIAL_FORM);
+      setStatus({ type: 'ok', text: res?.message || 'Your project brief has been received.' });
+    } catch (err: any) {
+      const text = err?.response?.data?.message
+        || (err?.code === 'ERR_NETWORK' ? 'Unable to reach the server. Please try again.' : err?.message || 'Something went wrong.');
+      setStatus({ type: 'err', text });
+    } finally {
+      setSubmitting(false);
+    }
   };
   return (
     <>
@@ -44,7 +68,12 @@ export default function Contact() {
             <label className="fbox"><span className="mono">Timeline</span>
               <select value={f.timeline} onChange={(e) => setF({ ...f, timeline: e.target.value })}>{['As soon as possible', 'Within 1 month', 'Within 3 months', 'Just exploring'].map((t) => <option key={t}>{t}</option>)}</select></label>
             <label className="fbox"><span className="mono">Tell us about the project</span><textarea rows={5} placeholder="What it does, who it is for, and what already exists." value={f.msg} onChange={(e) => setF({ ...f, msg: e.target.value })} /></label>
-            <div><CBtn type="submit">Send the brief</CBtn></div>
+            <div><CBtn type="submit" disabled={submitting}>{submitting ? 'Sending…' : 'Send the brief'}</CBtn></div>
+            {status && (
+              <p className="mono" role={status.type === 'err' ? 'alert' : 'status'} style={{ color: status.type === 'err' ? '#ff7b72' : '#7ee787' }}>
+                {status.text}
+              </p>
+            )}
           </form>
         </Reveal>
         <Reveal delay={0.1}>

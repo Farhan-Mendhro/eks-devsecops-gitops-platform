@@ -82,5 +82,20 @@ export async function getPost(id: string): Promise<Post | null> {
 
 export const errMsg = (e: any): string => e?.response?.data?.message || (e?.code === 'ERR_NETWORK' ? `Cannot reach the API at ${API || '(not configured)'}. Showing preview data instead.` : e?.message || 'Something went wrong');
 
+export type ContactPayload = {
+  name: string;
+  email: string;
+  company: string;
+  build: string[];
+  budget: string;
+  timeline: string;
+  message: string;
+};
+
+export async function submitContact(payload: ContactPayload) {
+  const response = await axios.post(`${API}/api/contact`, payload);
+  return response.data as { success: boolean; message: string; id: string };
+}
+
 export const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 export const readMins = (t: string) => Math.max(2, Math.round(t.split(/\s+/).length / 200));
