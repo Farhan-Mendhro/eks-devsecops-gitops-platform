@@ -47,7 +47,7 @@ spec:
 
       containers:
         - name: synopsis-frontend
-          image: docker.io/farhan249/synopsis-frontend:27
+          image: docker.io/farhan249/synopsis-frontend:30
           imagePullPolicy: IfNotPresent
 
           ports:
