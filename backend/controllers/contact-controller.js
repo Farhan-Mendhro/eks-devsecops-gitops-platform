@@ -34,17 +34,27 @@ export const createContactHandler = async (req, res) => {
       });
     }
 
+    if (cleanName.length > 100 || cleanEmail.length > 150 || cleanMessage.length > 2000) { // Block oversized text inputs.
+      return res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message: 'One or more fields are too long.',
+      });
+    }
+
     const cleanBuild = Array.isArray(build)
-      ? build.filter((item) => typeof item === 'string' && item.trim()).map((item) => item.trim())
+      ? build
+          .filter((item) => typeof item === 'string' && item.trim())
+          .map((item) => item.trim().slice(0, 50)) // Keep each tag short.
+          .slice(0, 10) // Allow at most 10 tags.
       : [];
 
     const savedContact = await Contact.create({
       name: cleanName,
       email: cleanEmail,
-      company: typeof company === 'string' ? company.trim() : '',
+      company: typeof company === 'string' ? company.trim().slice(0, 100) : '', // Cap optional text length.
       build: cleanBuild,
-      budget: typeof budget === 'string' ? budget.trim() : '',
-      timeline: typeof timeline === 'string' && timeline.trim() ? timeline.trim() : 'As soon as possible',
+      budget: typeof budget === 'string' ? budget.trim().slice(0, 50) : '', // Cap optional text length.
+      timeline: typeof timeline === 'string' && timeline.trim() ? timeline.trim().slice(0, 50) : 'As soon as possible',
       message: cleanMessage,
     });
 

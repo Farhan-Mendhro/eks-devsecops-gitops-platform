@@ -124,7 +124,13 @@ export const getPostByIdHandler = async (req, res) => {
 
 export const updatePostHandler = async (req, res) => {
   try {
-    const updatedPost = await Post.findByIdAndUpdate(req.params.id, req.body, {
+    const allowedFields = ['title', 'authorName', 'imageLink', 'categories', 'description', 'isFeaturedPost']; // Only allow safe post fields.
+    const updates = {}; // Build a clean object instead of passing raw req.body.
+    for (const field of allowedFields) {
+      if (req.body?.[field] !== undefined) updates[field] = req.body[field]; // Copy only allowed fields that were sent.
+    }
+
+    const updatedPost = await Post.findByIdAndUpdate(req.params.id, updates, {
       new: true,
     });
 

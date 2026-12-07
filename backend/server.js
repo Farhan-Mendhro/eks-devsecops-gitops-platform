@@ -12,8 +12,9 @@ import { connectToRedis } from './services/redis.js';
 const app = express();
 const port = PORT || 5000;
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.disable('x-powered-by'); // Hide the Express version header from attackers.
+app.use(express.json({ limit: '100kb' })); // Limit JSON body size to block huge payloads.
+app.use(express.urlencoded({ extended: true, limit: '100kb' })); // Limit form body size too.
 app.use(cors());
 app.use(cookieParser());
 app.use(compression());
