@@ -4,6 +4,7 @@ metadata:
   name: synopsis-ingress
   namespace: synopsis
   annotations:
+    nginx.org/ssl-redirect: "false"
     nginx.org/http-redirect-code: "308" # Redirect HTTP to HTTPS using code 308.
     nginx.org/proxy-read-timeout: "100s" # Wait up to 100 seconds for the app to reply.
     nginx.org/client-max-body-size: "100m" # Allow uploads or data up to 100 MB.
