@@ -68,7 +68,8 @@ Jenkins checks for new commits every five minutes.
 
 ## 6. Monitoring
 
-![Grafana dashboard](./docs/grafana.png)
+<img width="1945" height="1038" alt="Screenshot 2026-12-10 011426" src="https://github.com/user-attachments/assets/bdbcbaeb-08ca-4105-984c-ed894d4efa9c" />
+
 
 - Prometheus, Grafana, Alertmanager and Node Exporter installed with the `kube-prometheus-stack` Helm chart.
 - Default dashboards and rules.
