@@ -37,7 +37,8 @@ kubectl run synopsis-quick-tunnel \
 
 ## 3. CI/CD pipeline
 
-![Jenkins pipeline](./docs/ci-pipeline.png)
+<img width="1840" height="905" alt="image" src="https://github.com/user-attachments/assets/1e21541f-a5f3-4d77-b529-f9dbb9d161be" />
+
 
 **CI (Jenkins)**
 - SonarQube: checks code quality and bugs.
