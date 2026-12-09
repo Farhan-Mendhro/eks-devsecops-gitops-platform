@@ -1,6 +1,7 @@
 # Synopsis: DevSecOps and GitOps on Amazon EKS
 
-![Synopsis demo](./docs/demo.gif)
+<img width="853" height="480" alt="DevSecOps+GitOps" src="https://github.com/user-attachments/assets/2e11f046-0f8b-437c-9753-34b160092da8" />
+
 
 A React, Node.js, MongoDB and Redis app deployed to Amazon EKS. Jenkins runs CI with security scans, Argo CD delivers every change from Git, and Prometheus and Grafana monitor the cluster. Portfolio project, not a production service.
 
