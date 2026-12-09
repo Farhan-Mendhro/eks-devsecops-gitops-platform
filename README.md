@@ -53,7 +53,8 @@ Jenkins checks for new commits every five minutes.
 
 ## 4. GitOps with Argo CD
 
-![Argo CD dashboard](./docs/argocd.png)
+<img width="5115" height="1315" alt="Screenshot 2026-12-10 005009" src="https://github.com/user-attachments/assets/1ea53121-56fd-4fb1-bef7-2d971f62a07e" />
+
 
 - Argo CD watches the `k8s/` folder on `main`.
 - Automated sync, self-heal and prune keep the cluster matching Git. Manual changes get reverted.
