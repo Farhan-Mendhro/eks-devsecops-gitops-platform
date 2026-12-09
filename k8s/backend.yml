@@ -9,7 +9,7 @@ metadata:
     app.kubernetes.io/part-of: synopsis
 
 spec:
-  replicas: 2 # Keep two backend Pods running.
+  replicas: 1 # Keep two backend Pods running.
   revisionHistoryLimit: 3 # Keep three previous versions for rollback.
 
   strategy:
