@@ -9,7 +9,8 @@ A React, Node.js, MongoDB and Redis app deployed to Amazon EKS. Jenkins runs CI 
 
 ## 1. How users reach the app
 
-![Traffic flow](./docs/architecture.png)
+<img width="1200" height="360" alt="cloudflare-nginx-workflow" src="https://github.com/user-attachments/assets/188288be-0393-4beb-a290-5e9e278c3762" />
+
 
 Cloudflare Tunnel → F5 NGINX Ingress → frontend → backend → MongoDB and Redis
 
