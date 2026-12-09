@@ -48,7 +48,7 @@ spec:
 
       containers:
         - name: synopsis-backend
-          image: docker.io/farhan249/synopsis-backend:30
+          image: docker.io/farhan249/synopsis-backend:36
           imagePullPolicy: IfNotPresent
 
           ports:
