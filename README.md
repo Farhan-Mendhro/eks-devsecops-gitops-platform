@@ -32,6 +32,9 @@ kubectl run synopsis-quick-tunnel \
 
 ## 2. Infrastructure
 
+<img width="2284" height="818" alt="image" src="https://github.com/user-attachments/assets/1f296d54-2946-4c4d-979c-aa11bcf9761a" />
+
+
 - Jenkins server: one `t3a.large` EC2 instance, provisioned with Terraform.
 - Cluster: Amazon EKS in `ap-south-1` with two `t3a.large` workers in different Availability Zones.
 - Add-ons: EBS CSI driver and AWS Load Balancer Controller.
